@@ -6,7 +6,7 @@
 <title>We The Monsters — Games & Character IP</title>
 <meta name="description" content="Meet Puddi, Bonu, Cocoa and Kiki, the characters behind Find Little Keepers, a hidden-object game by We The Monsters.">
 <link rel="icon" href="art/logo.webp">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header><a href="#about"><img src="art/logo.webp" alt="We The Monsters"></a>
@@ -31,17 +31,29 @@
 <circle cx="266" cy="57" r="9" fill="#ffbd51"/><circle cx="556" cy="308" r="7" fill="#ff9255"/>
 </svg></div>
 </section>
-<section id="games"><div><small>01　/　GAMES</small><h2>Find Little<br>Keepers</h2><p>The Keepers are hiding all over the village. Zoom in and see how many you can spot before time runs out.</p>
+<section id="games"><div><small>01　/　GAMES</small><h2>Find Little<br>Keepers</h2><p id="feature"><strong>Gear up</strong><span>Find the Keepers hiding in the village. Equip your baker with gear to unlock skills for the hunt.</span></p>
 <div class="scene-controls" aria-label="Game previews" role="group">
 <button id="pause" aria-label="Pause slideshow">Ⅱ</button><span id="count">01 / 05</span><button id="nextScene" aria-label="Next scenes">→</button>
 </div></div>
 <div class="phones">
 <figure>
-<div class="phone iphone"><img src="art/iphone.png" alt="The Pudding Village gameplay" width="390" height="844" class="shown"><img src="art/stage2.png" alt="The Sunbread Bakery gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage4.png" alt="Blue Towel Laundry gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage6.png" alt="Rainy Attic Sewing Room gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage8.png" alt="Midnight Planetarium gameplay" width="390" height="844" aria-hidden="true" loading="lazy"></div>
+<div class="phone iphone">
+  <img src="art/iphone.png" alt="Find hidden Keepers in Pudding Village" width="390" height="844" class="shown">
+  <img src="art/detail.png" alt="Lv. 99 Spectral Whisk with its discovery effect enabled" width="390" height="844" aria-hidden="true" loading="lazy">
+  <img src="art/skill5.png" alt="Area Highlight illuminating a Keeper at the market" width="390" height="844" aria-hidden="true" loading="lazy">
+  <img src="art/lobby99.png" alt="Village map with nine stages" width="390" height="844" aria-hidden="true" loading="lazy">
+  <img src="art/stage1.png" alt="Hidden Keepers at Cocoa Corner" width="390" height="844" aria-hidden="true" loading="lazy">
+</div>
 <figcaption><img src="art/app-store.svg" alt="Download on the App Store"></figcaption>
 </figure>
 <figure>
-<div class="phone android"><img src="art/stage1.png" alt="The Cocoa Corner gameplay" width="390" height="844" class="shown"><img src="art/stage3.png" alt="Sunlit Living Room gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage5.png" alt="Lemon Blossom Market gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage7.png" alt="Sunset Beach Station gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage9.png" alt="Windmill Bakery gameplay" width="390" height="844" aria-hidden="true" loading="lazy"></div>
+<div class="phone android">
+  <img src="art/gear99.png" alt="Gear tab with all six Lv. 99 items equipped" width="390" height="844" class="shown">
+  <img src="art/fx80.png" alt="Lv. 99 Whisk effect sparkling around a discovered Keeper" width="390" height="844" aria-hidden="true" loading="lazy">
+  <img src="art/pulse.png" alt="Pulse scanning the bakery for nearby Keepers" width="390" height="844" aria-hidden="true" loading="lazy">
+  <img src="art/stage7.png" alt="Sunset Beach Station gameplay" width="390" height="844" aria-hidden="true" loading="lazy">
+  <img src="art/play.png" alt="Optional boosts before starting a round" width="390" height="844" aria-hidden="true" loading="lazy">
+</div>
 <figcaption><img src="art/google-play.png" alt="Get it on Google Play"></figcaption>
 </figure>
 </div></section>
@@ -67,6 +79,19 @@
 </main>
 <footer>© We The Monsters <a href="#about">Back to top ↑</a></footer>
 <script>
+const featureText=[
+ ['Gear up','Find the Keepers hiding in the village. Equip your baker with gear to unlock skills for the hunt.'],
+ ['Lv. 99 effects','Equip the Lv. 99 Spectral Whisk and watch stars burst around each Keeper you find.'],
+ ['Area & Pulse','Light up a hiding spot with Area, or press and hold to scan for nearby Keepers with Pulse.'],
+ ['Explore the map','Follow the village trail from the hills to Sunset Beach Station. Each stop has new hiding places.'],
+ ['Choose your boosts','Need a little help? Start a round with extra time, an automatic find or double rewards.']
+];
+const feature=document.querySelector('#feature');
+function showFeature(index){
+ feature.querySelector('strong').textContent=featureText[index][0];
+ feature.querySelector('span').textContent=featureText[index][1];
+}
+showFeature(0);
 const screens=Array.from(document.querySelectorAll('.phone'),phone=>Array.from(phone.children));
 const pause=document.querySelector('#pause');
 let slide=0, timer, visible=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,7 +113,7 @@ function advance(){
   images[next].classList.add('shown');
   images[next].removeAttribute('aria-hidden');
  });
- slide=next;
+ slide=next;showFeature(slide);
  document.querySelector('#count').textContent='0'+(slide+1)+' / 05';
 }
 pause.onclick=()=>{playing=!playing;schedule()};
@@ -134,6 +159,7 @@ preview.onclick=e=>{if(e.target===preview) {
 }};
 </script>
 </body></html>
+
 
 
 

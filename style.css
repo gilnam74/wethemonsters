@@ -124,3 +124,7 @@ dialog button{position:static}
 @media(max-width:760px){.phones{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){.phone img{transition:none}}
 
+#games>div:first-child{width:44%}
+#feature strong{display:block;font:700 1.45em Fredoka,sans-serif;color:var(--ink);margin-bottom:8px}
+#feature span{display:block;min-height:5.4em}
+@media(max-width:760px){#games>div:first-child{width:100%}}
