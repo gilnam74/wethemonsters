@@ -6,7 +6,7 @@
 <title>We The Monsters — Games & Character IP</title>
 <meta name="description" content="Meet Puddi, Bonu, Cocoa and Kiki, the characters behind Find Little Keepers, a hidden-object game by We The Monsters.">
 <link rel="icon" href="art/logo.webp">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header><a href="#about"><img src="art/logo.webp" alt="We The Monsters"></a>
@@ -32,16 +32,18 @@
 </svg></div>
 </section>
 <section id="games"><div><small>01　/　GAMES</small><h2>Find Little<br>Keepers</h2><p>The Keepers are hiding all over the village. Zoom in and see how many you can spot before time runs out.</p>
-</div>
+<div class="scene-controls" aria-label="Game previews" role="group">
+<button id="pause" aria-label="Pause slideshow">Ⅱ</button><span id="count">01 / 05</span><button id="nextScene" aria-label="Next scenes">→</button>
+</div></div>
 <div class="phones">
-  <figure>
-    <div class="phone iphone"><img src="art/iphone.png" width="390" height="844" alt="Keepers hidden among the waterfalls and cottages of Pudding Village"></div>
-    <figcaption>iPhone</figcaption>
-  </figure>
-  <figure>
-    <div class="phone android"><img src="art/android.png" width="390" height="844" alt="Pogeungol Village level map"></div>
-    <figcaption>Android</figcaption>
-  </figure>
+<figure>
+<div class="phone iphone"><img src="art/iphone.png" alt="The Pudding Village gameplay" width="390" height="844" class="shown"><img src="art/stage2.png" alt="The Sunbread Bakery gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage4.png" alt="Blue Towel Laundry gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage6.png" alt="Rainy Attic Sewing Room gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage8.png" alt="Midnight Planetarium gameplay" width="390" height="844" aria-hidden="true" loading="lazy"></div>
+<figcaption><img src="art/app-store.svg" alt="Download on the App Store"></figcaption>
+</figure>
+<figure>
+<div class="phone android"><img src="art/stage1.png" alt="The Cocoa Corner gameplay" width="390" height="844" class="shown"><img src="art/stage3.png" alt="Sunlit Living Room gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage5.png" alt="Lemon Blossom Market gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage7.png" alt="Sunset Beach Station gameplay" width="390" height="844" aria-hidden="true" loading="lazy"><img src="art/stage9.png" alt="Windmill Bakery gameplay" width="390" height="844" aria-hidden="true" loading="lazy"></div>
+<figcaption><img src="art/google-play.png" alt="Get it on Google Play"></figcaption>
+</figure>
 </div></section>
 <section id="ip"><small>02　/　IP PRODUCTS</small><h2>Little Keepers</h2><p>Tap each Keeper to see a different expression.</p>
 <div class="cards"><button><span class="sprite puddi"></span>Puddi</button><button><span class="sprite bonu"></span>Bonu</button><button><span class="sprite cocoa"></span>Cocoa</button><button aria-label="Kiki the Piñata"><span class="sprite kiko"></span>Kiki</button></div>
@@ -65,6 +67,39 @@
 </main>
 <footer>© We The Monsters <a href="#about">Back to top ↑</a></footer>
 <script>
+const screens=Array.from(document.querySelectorAll('.phone'),phone=>Array.from(phone.children));
+const pause=document.querySelector('#pause');
+let slide=0, timer, visible=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function schedule(){
+ clearInterval(timer);
+ if(playing && visible && !document.hidden)timer=setInterval(advance,4500);
+ pause.textContent=playing?'Ⅱ':'▶';
+ pause.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
+}
+function advance(){
+ const next=(slide+1)%5;
+ if(screens.some(images=>!images[next].naturalWidth)){
+  screens.forEach(images=>images[next].loading='eager');
+  return;
+ }
+ screens.forEach(images=>{
+  images[slide].classList.remove('shown');
+  images[slide].setAttribute('aria-hidden','true');
+  images[next].classList.add('shown');
+  images[next].removeAttribute('aria-hidden');
+ });
+ slide=next;
+ document.querySelector('#count').textContent='0'+(slide+1)+' / 05';
+}
+pause.onclick=()=>{playing=!playing;schedule()};
+document.querySelector('#nextScene').onclick=()=>{advance();schedule()};
+document.addEventListener('visibilitychange',schedule);
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting;
+ if(visible)screens.flat().forEach(img=>img.loading='eager');
+ schedule();
+}).observe(document.querySelector('.phones'));
+
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav');
 function toggle(open){
  nav.classList.toggle('open',open);
@@ -99,6 +134,7 @@ preview.onclick=e=>{if(e.target===preview) {
 }};
 </script>
 </body></html>
+
 
 
 

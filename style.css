@@ -112,3 +112,15 @@ p{font-size:15px;margin:20px auto 24px}
 #products dialog span{margin:0 0 16px}
 dialog form{display:flex;justify-content:flex-end;padding:4px 8px}
 dialog button{position:static}
+.phone{display:grid}
+.phone img{grid-area:1/1;min-width:0;opacity:0;transition:opacity .65s ease}
+.phone img.shown{opacity:1}
+.phones figcaption{display:grid;place-items:center;margin-top:10px;height:68px}
+.phones figcaption img{display:block;width:76%;max-width:144px}
+.phones figure+figure figcaption img{width:98%;max-width:186px}
+.scene-controls{display:inline-flex;align-items:center;gap:16px;font:bold 14px Arial;letter-spacing:1px}
+.scene-controls button{width:44px;height:44px;border:1px solid #39241955;border-radius:50%;font-size:18px}
+.scene-controls button:hover{background:#fff9ee}
+@media(max-width:760px){.phones{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.phone img{transition:none}}
+
