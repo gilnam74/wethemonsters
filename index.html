@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>We The Monsters — Games & Character IP</title>
-<meta name="description" content="Meet Puddi, Bonu and Cocoa, the characters behind Find Little Keepers, a hidden-object game by We The Monsters.">
+<meta name="description" content="Meet Puddi, Bonu, Cocoa and Kiki, the characters behind Find Little Keepers, a hidden-object game by We The Monsters.">
 <link rel="icon" href="art/logo.webp">
 <link rel="stylesheet" href="style.css?v=3">
 </head>
@@ -44,11 +44,14 @@
   </figure>
 </div></section>
 <section id="ip"><small>02　/　IP PRODUCTS</small><h2>Little Keepers</h2><p>Tap each Keeper to see a different expression.</p>
-<div class="cards"><button><span class="sprite puddi"></span>Puddi</button><button><span class="sprite bonu"></span>Bonu</button><button><span class="sprite cocoa"></span>Cocoa</button></div>
+<div class="cards"><button><span class="sprite puddi"></span>Puddi</button><button><span class="sprite bonu"></span>Bonu</button><button><span class="sprite cocoa"></span>Cocoa</button><button aria-label="Kiki the Piñata"><span class="sprite kiko"></span>Kiki</button></div>
 <div id="products">
 <h3>Merchandise</h3>
-<p>Explore six Little Keepers designs. These concepts are not yet for sale.</p>
+<p>Explore nine Little Keepers designs. These concepts are not yet for sale.</p>
 <div class="collection">
+<button data-note="Layers of soft rainbow fringe and cream pom-poms bring Kiki to life."><span class="rainbow" style="background-position:0 50%"></span>Kiki Rainbow Plush</button>
+<button data-note="A miniature Kiki with a silver ring for your favorite bag."><span class="rainbow" style="background-position:50% 50%"></span>Kiki Plush Keychain</button>
+<button data-note="An embroidered Kiki on a rainbow-striped pouch with a gold zipper."><span class="rainbow" style="background-position:100% 50%"></span>Kiki Rainbow Pouch</button>
 <button data-note="A cuddly Puddi with rosy cheeks, a caramel cap and a tiny pudding tucked into its belly."><span style="background-position:0 0"></span>Puddi Plush</button>
 <button data-note="A pocket-sized Bonu with a golden bun cap and a silver ring for your keys or backpack."><span style="background-position:50% 0"></span>Bonu Plush Keychain</button>
 <button data-note="A chocolate-brown ceramic mug with a whipped cream lid topped with tiny marshmallows."><span style="background-position:100% 0"></span>Cocoa Lidded Mug</button>
@@ -72,6 +75,14 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'));
 nav.onclick=()=>toggle(false);
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
 document.querySelectorAll('.cards button').forEach((btn,i)=>{
+ if(i===3){
+  let frame=1;
+  btn.onclick=()=>{
+   frame=frame%3+1;
+   btn.firstElementChild.style.backgroundImage='url(art/kiko-'+frame+'.png)';
+  };
+  return;
+ }
  const poses=[['75% 100%','100% 0','50% 0'],['25.8% 49.3%','100% 4.6%','49% 4.6%'],['0 45.5%','100% 92%','100% 2%']][i];
  let n=0;
  btn.onclick=()=>{n=(n+1)%poses.length;const s=btn.firstChild.style;s.backgroundPosition=poses[n];if(i===2){s.backgroundSize=n?'400% 322.58%':'';s.clipPath=n?'inset(0 0 0 3%)':''}if(i===1 && n!==0)s.clipPath='inset(0 0 0 4%)';else if(i===1)s.clipPath=''};
@@ -80,7 +91,7 @@ const preview=document.querySelector('#products dialog');
 document.querySelectorAll('.collection button').forEach(item=>{
  item.setAttribute('aria-haspopup','dialog');
  item.onclick=()=>{
-  preview.querySelector('span').style.backgroundPosition=item.firstElementChild.style.backgroundPosition;
+  preview.querySelector('span').replaceWith(item.firstElementChild.cloneNode(true));
   preview.querySelector('h3').textContent=item.textContent;
   preview.querySelector('p').textContent=item.dataset.note;
   preview.showModal();
