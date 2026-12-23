@@ -36,7 +36,17 @@ h2{font-size:clamp(50px,6vw,90px);line-height:.98}
 .pud{width:57%;top:19%;left:3%;transform:rotate(-10deg)}
 .coc{width:45%;right:0;bottom:1%;transform:rotate(9deg)}
 #games{background:#e3ecd4;border-radius:5vw 5vw 0 0;gap:5%}
-#games img{width:47%;border-radius:32px;max-height:520px;object-fit:cover}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;width:51%;max-width:560px;flex:none}
+.phones figure{margin:0;text-align:center}
+.phones figcaption{margin-top:16px;font:700 clamp(16px,1.5vw,22px)/1.2 Fredoka,sans-serif}
+.phone{position:relative;padding:13% 3.4% 3.4%;background:#101012;border-radius:16% / 7.6%;
+  box-shadow:inset 0 0 0 1px #ffffff70,0 0 0 2px #57565b,0 14px 24px -8px #30271955}
+.phone img{display:block;width:100%;height:auto;border-radius:4% 4% 14% 14% / 2% 2% 6.5% 6.5%}
+.phone::after{content:"";position:absolute;top:2%;left:50%;transform:translateX(-50%);background:#000;border-radius:99px}
+.iphone::after{width:29%;aspect-ratio:3.6}
+.android{border-radius:11% / 5.2%}
+.android img{border-radius:8% / 3.7%}
+.android::after{width:5%;aspect-ratio:1;background:radial-gradient(#35394a,#060609 55%)}
 #ip,#contact{display:block;text-align:center}
 #ip small,#contact small{justify-content:center}
 .cards{display:flex;gap:2vw}
@@ -68,13 +78,13 @@ nav.open,section{flex-direction:column}
 nav.open{display:flex}
 section{text-align:center;padding-block:64px}
 #about{padding-block:34px 44px;min-height:auto}
-.copy,#games img{width:100%}
+.copy,.phones{width:100%}
 small{justify-content:center;font-size:11px}
 h1{font-size:min(17vw,94px);margin:18px 0}
 p{font-size:15px;margin:20px auto 24px}
 #about .pill{padding:14px 24px;font-size:15px}
 .stage{width:min(100%,440px);margin-top:22px}
-#games img{margin-top:36px}
+.phones{margin-top:12px}
 .cards{flex-direction:column;gap:16px}
 .cards button{margin:0;padding:20px}
 .cards span{max-width:210px}
