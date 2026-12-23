@@ -1,0 +1,76 @@
+﻿@font-face{font-family:Fredoka;src:url(art/font.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{--ink:#392419;--orange:#ff7436;--pad:max(7vw,(100vw - 1280px)/2)}
+body{margin:0;background:#fff9ee;color:var(--ink);font:16px Arial,"Malgun Gothic",sans-serif;word-break:keep-all}
+a,button{color:inherit;text-decoration:none;font-weight:700;cursor:pointer}
+button{border:0;background:none}
+header,footer,nav,.pill,section{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:22px var(--pad)}
+header{position:relative;z-index:3}
+header img{display:block;width:170px}
+nav{gap:clamp(30px,4vw,76px)}
+nav a:hover,footer a:hover,em{color:var(--orange);font-style:normal}
+.pill{display:inline-flex;border-radius:50px;background:var(--ink);color:white;padding:15px 26px;gap:22px;transition:.2s}
+.pill span{font:22px/1 Arial}
+nav .pill{padding:12px 23px;gap:14px}
+.pill:hover{background:#643e25;color:white;transform:translateY(-3px)}
+#menu{display:none}
+section{padding:100px var(--pad)}
+#about{min-height:calc(97svh - 100px);padding-block:3vw 6vw;position:relative}
+.copy{width:45%;z-index:1}
+small{display:flex;align-items:center;gap:11px;font:bold 13px Arial;letter-spacing:2px}
+i{width:10px;height:10px;background:var(--orange);border-radius:100%}
+h1,h2,.cards button{font:700 min(8.55vw,127px)/.89 Fredoka,sans-serif;letter-spacing:-.045em;margin:25px 0}
+h2{font-size:clamp(50px,6vw,90px);line-height:.98}
+p{font-size:clamp(16px,1.33vw,21px);line-height:1.8;letter-spacing:-.04em;margin:28px 0 34px;color:#654f40}
+#about .pill{background:var(--orange);padding:18px 29px;font-size:17px}
+#about .pill:hover{background:#df5519}
+.stage{width:55%;aspect-ratio:600/540;position:relative;background:radial-gradient(ellipse,#ffe9b9aa,transparent 70%)}
+.stage svg,.float{position:absolute;inset:0}
+.sprite{display:block;aspect-ratio:1;background-repeat:no-repeat}
+.puddi{background-image:url(art/puddi.webp);background-size:500% 200%;background-position:75% 100%}
+.bonu{background-image:url(art/bonu.webp);}
+.cocoa{background-image:url(art/cocoa.webp);}
+.float{inset:auto;filter:drop-shadow(0 15px 9px #993b0d1c)}
+.bon{width:40%;top:0;right:7%;transform:rotate(10deg)}
+.pud{width:57%;top:19%;left:3%;transform:rotate(-10deg)}
+.coc{width:45%;right:0;bottom:1%;transform:rotate(9deg)}
+#games{background:#e3ecd4;border-radius:5vw 5vw 0 0;gap:5%}
+#games img{width:47%;border-radius:32px;max-height:520px;object-fit:cover}
+#ip,#contact{display:block;text-align:center}
+#ip small,#contact small{justify-content:center}
+.cards{display:flex;gap:2vw}
+.cards button{flex:1;background:#ffe5aa;border-radius:32px;padding:3%;font-size:clamp(26px,3vw,48px);letter-spacing:-.02em}
+.cards button:nth-child(2){background:#fcd7bf}
+.cards button:last-child{background:#e6dcf3}
+.cards span{margin:0 auto 20px;width:90%;transition:.25s}
+.cards button:hover span{transform:translateY(-8px) rotate(-4deg)}
+#products{background:#ffdfb0;padding-block:45px}
+#products .sprite{width:30%;background-position:50% 100%}
+footer{border-top:1px solid #39241922;font-size:14px;padding-block:32px}
+@media(max-width:760px){
+header{padding-block:16px}
+header img{width:130px}
+#menu{display:block;font-size:26px}
+nav{display:none;position:absolute;top:100%;left:5%;width:90%;background:white;box-shadow:0 20px 40px #52352220;border-radius:24px;padding:24px}
+nav.open,section{flex-direction:column}
+nav.open{display:flex}
+section{text-align:center;padding-block:64px}
+#about{padding-block:34px 44px;min-height:auto}
+.copy,#games img{width:100%}
+small{justify-content:center;font-size:11px}
+h1{font-size:min(17vw,94px);margin:18px 0}
+p{font-size:15px;margin:20px 0 24px}
+#about .pill{padding:14px 24px;font-size:15px}
+.stage{width:min(100%,440px);margin-top:22px}
+#games img{margin-top:36px}
+.cards{flex-direction:column;gap:16px}
+.cards button{margin:0;padding:20px}
+.cards span{max-width:210px}
+#products .sprite{width:52%}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.bonu{background-size:487.8% 325.2%;background-position:25.8% 49.3%;clip-path:polygon(5% 0,100% 0,100% 100%,12% 100%,5% 72%)}
+.cocoa{aspect-ratio:110/93;background-size:363.64% 322.58%;background-position:0 45.5%}
+.coc{bottom:4%}
+ .cocoa{clip-path:inset(1% 0 2%)} .cards .cocoa{margin-block:6.96% calc(6.96% + 20px)}
