@@ -6,7 +6,7 @@
 <title>We The Monsters — Games & Character IP</title>
 <meta name="description" content="Meet Puddi, Bonu, Cocoa and Kiki, the characters behind Find Little Keepers, a hidden-object game by We The Monsters.">
 <link rel="icon" href="art/logo.webp">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><a href="#about"><img src="art/logo.webp" alt="We The Monsters"></a>
@@ -74,18 +74,14 @@ function toggle(open){
 menu.onclick=()=>toggle(!nav.classList.contains('open'));
 nav.onclick=()=>toggle(false);
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
-document.querySelectorAll('.cards button').forEach((btn,i)=>{
- if(i===3){
-  let frame=1;
-  btn.onclick=()=>{
-   frame=frame%3+1;
-   btn.firstElementChild.style.backgroundImage='url(art/kiko-'+frame+'.png)';
-  };
-  return;
- }
- const poses=[['75% 100%','100% 0','50% 0'],['25.8% 49.3%','100% 4.6%','49% 4.6%'],['0 45.5%','100% 92%','100% 2%']][i];
- let n=0;
- btn.onclick=()=>{n=(n+1)%poses.length;const s=btn.firstChild.style;s.backgroundPosition=poses[n];if(i===2){s.backgroundSize=n?'400% 322.58%':'';s.clipPath=n?'inset(0 0 0 3%)':''}if(i===1 && n!==0)s.clipPath='inset(0 0 0 4%)';else if(i===1)s.clipPath=''};
+document.querySelectorAll('.cards button').forEach(btn=>{
+ const sprite=btn.firstElementChild;
+ let frame=0;
+ btn.onclick=()=>{
+  frame=(frame+1)%3;
+  sprite.dataset.frame=frame;
+  if(sprite.classList.contains('kiko'))sprite.style.backgroundImage='url(art/kiko-'+(frame+1)+'.png)';
+ };
 });
 const preview=document.querySelector('#products dialog');
 document.querySelectorAll('.collection button').forEach(item=>{
@@ -103,5 +99,6 @@ preview.onclick=e=>{if(e.target===preview) {
 }};
 </script>
 </body></html>
+
 
 

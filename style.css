@@ -28,9 +28,6 @@ h2{font-size:clamp(50px,6vw,90px);line-height:.98}
 .stage{width:55%;aspect-ratio:600/540;position:relative;background:radial-gradient(ellipse,#ffe9b9aa,transparent 70%)}
 .stage svg,.float{position:absolute;inset:0}
 .sprite{display:block;aspect-ratio:1;background-repeat:no-repeat}
-.puddi{background-image:url(art/puddi.webp);background-size:500% 200%;background-position:75% 100%}
-.bonu{background-image:url(art/bonu.webp);}
-.cocoa{background-image:url(art/cocoa.webp);}
 .float{inset:auto;filter:drop-shadow(0 15px 9px #993b0d1c)}
 .bon{width:40%;top:0;right:7%;transform:rotate(10deg)}
 .pud{width:57%;top:19%;left:3%;transform:rotate(-10deg)}
@@ -55,7 +52,7 @@ h2{font-size:clamp(50px,6vw,90px);line-height:.98}
 .cards button:nth-child(3){background:#e6dcf3}
 .cards button:last-child{background:#cdece5}
 .kiko{background:url(art/kiko-1.png) center/contain no-repeat}
-.cards span{margin:0 auto 20px;width:90%;transition:.25s}
+.cards span{margin:0 auto 20px;width:90%}
 .cards button:hover span{transform:translateY(-8px) rotate(-4deg)}
 #products{margin-top:65px;border-top:1px solid #39241925;padding-top:60px}
 #products h3{font:700 clamp(36px,5vw,68px)/1 Fredoka,sans-serif;letter-spacing:-.03em;margin:0}
@@ -92,8 +89,26 @@ p{font-size:15px;margin:20px auto 24px}
 .cards span{max-width:210px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.bonu{background-size:487.8% 325.2%;background-position:25.8% 49.3%;clip-path:polygon(5% 0,100% 0,100% 100%,12% 100%,5% 72%)}
-.cocoa{aspect-ratio:110/93;background-size:363.64% 322.58%;background-position:0 45.5%}
-.coc{bottom:4%}
- .cocoa{clip-path:inset(1% 0 2%)} .cards .cocoa{margin-block:6.96% calc(6.96% + 20px)}
-#products span.rainbow{background-image:url(art/rainbow.png);background-size:300% 100%}.cards span.kiko{transition-property:transform}
+.sprite:not(.kiko){display:grid;place-items:center}
+.sprite:not(.kiko)::before{content:"";width:var(--w);height:var(--h);background:var(--sheet) var(--pos)/var(--size) no-repeat}
+.puddi{--sheet:url(art/puddi.webp)}
+.puddi{--w:100.0000%;--h:99.4898%;--size:505.8673% 203.3333%;--pos:73.9786% 99.2556%}
+.puddi[data-frame="1"]{--w:91.0615%;--h:100.0000%;--size:608.2822% 221.5084%;--pos:98.3705% 8.9655%}
+.puddi[data-frame="2"]{--w:82.3232%;--h:100.0000%;--size:608.2822% 200.2525%;--pos:49.0646% 0.5038%}
+.bonu{--sheet:url(art/bonu.webp)}
+.bonu{--w:93.0599%;--h:100.0000%;--size:520.6780% 323.0284%;--pos:26.6720% 49.2221%}
+.bonu[data-frame="1"]{--w:85.9873%;--h:100.0000%;--size:568.8889% 326.1146%;--pos:98.6572% 4.6479%}
+.bonu[data-frame="2"]{--w:81.9572%;--h:100.0000%;--size:573.1343% 313.1498%;--pos:25.5521% 2.8694%}
+.cocoa{--sheet:url(art/cocoa.webp)}
+.cocoa{--w:100.0000%;--h:93.0362%;--size:403.3426% 325.1497%;--pos:3.0303% 45.2128%}
+.cocoa[data-frame="1"]{--w:100.0000%;--h:98.8796%;--size:405.6022% 307.6487%;--pos:100.0000% 93.7244%}
+.cocoa[data-frame="2"]{--w:92.7954%;--h:100.0000%;--size:449.6894% 312.9683%;--pos:99.9112% 1.0825%}
+.coc{bottom:1%}
+#products span.rainbow{background-image:url(art/rainbow.png);background-size:300% 100%}
+.cards span{transition:transform .25s}
+.cards button{min-width:0}
+.collection button{align-self:start}
+#products dialog{max-height:92dvh;overflow:auto}
+#products dialog span{margin:0 0 16px}
+dialog form{display:flex;justify-content:flex-end;padding:4px 8px}
+dialog button{position:static}
