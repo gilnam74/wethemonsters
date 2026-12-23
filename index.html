@@ -6,7 +6,7 @@
 <title>We The Monsters — Games & Character IP</title>
 <meta name="description" content="Meet Puddi, Bonu and Cocoa, the characters behind Find Little Keepers, a hidden-object game by We The Monsters.">
 <link rel="icon" href="art/logo.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><a href="#about"><img src="art/logo.webp" alt="We The Monsters"></a>
@@ -35,7 +35,19 @@
 <a class="pill" href="https://little-keepers-hidden-village.campus-suppo-3194.chatgpt.site/" target="_blank" rel="noopener">Play Game <span>↗</span></a></div><img src="art/home.webp" alt="Puddi enjoying tea outside a bakery overlooking the village"></section>
 <section id="ip"><small>02　/　IP PRODUCTS</small><h2>Little Keepers</h2><p>Tap each Keeper to see a different expression.</p>
 <div class="cards"><button><span class="sprite puddi"></span>Puddi</button><button><span class="sprite bonu"></span>Bonu</button><button><span class="sprite cocoa"></span>Cocoa</button></div>
-<p id="products">Little Keepers merchandise is coming soon.</p></section>
+<div id="products">
+<h3>Merchandise</h3>
+<p>Explore six Little Keepers designs. These concepts are not yet for sale.</p>
+<div class="collection">
+<button data-note="A cuddly Puddi with rosy cheeks, a caramel cap and a tiny pudding tucked into its belly."><span style="background-position:0 0"></span>Puddi Plush</button>
+<button data-note="A pocket-sized Bonu with a golden bun cap and a silver ring for your keys or backpack."><span style="background-position:50% 0"></span>Bonu Plush Keychain</button>
+<button data-note="A chocolate-brown ceramic mug with a whipped cream lid topped with tiny marshmallows."><span style="background-position:100% 0"></span>Cocoa Lidded Mug</button>
+<button data-note="Puddi, Bonu and Cocoa share a hug on a natural canvas carryall."><span style="background-position:0 100%"></span>Little Keepers Tote</button>
+<button data-note="A caramel-trimmed plush pouch with a curved zipper for your everyday essentials."><span style="background-position:50% 100%"></span>Puddi Zip Pouch</button>
+<button data-note="Three gold-edged enamel pins to wear together or share with friends."><span style="background-position:100% 100%"></span>Keeper Pin Trio</button>
+</div>
+<dialog aria-labelledby="itemTitle" aria-describedby="itemNote"><form method="dialog"><button aria-label="Close preview">×</button></form><span></span><h3 id="itemTitle"></h3><p id="itemNote"></p></dialog>
+</div></section>
 <section id="contact"><small>03　/　CONTACT</small><h2>Say hello<em>.</em></h2><p>Interested in game partnerships or character licensing?<br>GitHub posts are public, so please leave out private details.</p><a class="pill" href="https://github.com/gilnam74/wethemonsters/issues/new">Contact us on GitHub <span>↗</span></a></section>
 </main>
 <footer>© We The Monsters <a href="#about">Back to top ↑</a></footer>
@@ -54,6 +66,20 @@ document.querySelectorAll('.cards button').forEach((btn,i)=>{
  let n=0;
  btn.onclick=()=>{n=(n+1)%poses.length;const s=btn.firstChild.style;s.backgroundPosition=poses[n];if(i===2){s.backgroundSize=n?'400% 322.58%':'';s.clipPath=n?'inset(0 0 0 3%)':''}if(i===1 && n!==0)s.clipPath='inset(0 0 0 4%)';else if(i===1)s.clipPath=''};
 });
+const preview=document.querySelector('#products dialog');
+document.querySelectorAll('.collection button').forEach(item=>{
+ item.setAttribute('aria-haspopup','dialog');
+ item.onclick=()=>{
+  preview.querySelector('span').style.backgroundPosition=item.firstElementChild.style.backgroundPosition;
+  preview.querySelector('h3').textContent=item.textContent;
+  preview.querySelector('p').textContent=item.dataset.note;
+  preview.showModal();
+ };
+});
+preview.onclick=e=>{if(e.target===preview) {
+ const r=preview.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)preview.close();
+}};
 </script>
 </body></html>
 

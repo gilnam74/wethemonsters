@@ -45,7 +45,19 @@ h2{font-size:clamp(50px,6vw,90px);line-height:.98}
 .cards button:last-child{background:#e6dcf3}
 .cards span{margin:0 auto 20px;width:90%;transition:.25s}
 .cards button:hover span{transform:translateY(-8px) rotate(-4deg)}
-#products{background:#ffedcf;border-radius:20px;padding:22px;margin:28px 0 0}
+#products{margin-top:65px;border-top:1px solid #39241925;padding-top:60px}
+#products h3{font:700 clamp(36px,5vw,68px)/1 Fredoka,sans-serif;letter-spacing:-.03em;margin:0}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 2vw}
+.collection button{padding:0;font:700 clamp(18px,2vw,29px)/1.1 Fredoka,sans-serif}
+#products span{display:block;aspect-ratio:1;background-image:url(art/collection.png);background-size:300% 200%;border-radius:24px;margin-bottom:16px;transition:transform .2s}
+.collection button:hover span{transform:translateY(-5px)}
+#products dialog{border:0;color:inherit;background:#fff9ee;padding:0;border-radius:24px;width:min(510px,90vw,65svh)}
+dialog::backdrop{background:#29180f99}
+#products dialog h3{font-size:28px}
+#products dialog p{font-size:16px;line-height:1.45;margin:12px 22px 22px}
+dialog button{position:absolute;right:12px;top:12px;background:#fff9ee;border-radius:50%;width:40px;height:40px;font-size:25px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){.collection{grid-template-columns:repeat(2,1fr);gap:26px 14px;align-items:start}#products span{border-radius:16px}}
 footer{border-top:1px solid #39241922;font-size:14px;padding-block:32px}
 @media(max-width:760px){
 header{padding-block:16px}
