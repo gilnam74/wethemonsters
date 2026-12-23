@@ -22,7 +22,7 @@ small{display:flex;align-items:center;gap:11px;font:bold 13px Arial;letter-spaci
 i{width:10px;height:10px;background:var(--orange);border-radius:100%}
 h1,h2,.cards button{font:700 min(8.55vw,127px)/.89 Fredoka,sans-serif;letter-spacing:-.045em;margin:25px 0}
 h2{font-size:clamp(50px,6vw,90px);line-height:.98}
-p{font-size:clamp(16px,1.33vw,21px);line-height:1.8;letter-spacing:-.04em;margin:28px 0 34px;color:#654f40}
+.copy p,#games p{max-width:38ch;text-wrap:balance}@media(max-width:760px){.copy p,#games p{margin-inline:auto}}p{font-size:clamp(16px,1.33vw,21px);line-height:1.8;letter-spacing:-.01em;margin:28px 0 34px;color:#654f40}
 #about .pill{background:var(--orange);padding:18px 29px;font-size:17px}
 #about .pill:hover{background:#df5519}
 .stage{width:55%;aspect-ratio:600/540;position:relative;background:radial-gradient(ellipse,#ffe9b9aa,transparent 70%)}
@@ -45,8 +45,7 @@ p{font-size:clamp(16px,1.33vw,21px);line-height:1.8;letter-spacing:-.04em;margin
 .cards button:last-child{background:#e6dcf3}
 .cards span{margin:0 auto 20px;width:90%;transition:.25s}
 .cards button:hover span{transform:translateY(-8px) rotate(-4deg)}
-#products{background:#ffdfb0;padding-block:45px}
-#products .sprite{width:30%;background-position:50% 100%}
+#products{background:#ffedcf;border-radius:20px;padding:22px;margin:28px 0 0}
 footer{border-top:1px solid #39241922;font-size:14px;padding-block:32px}
 @media(max-width:760px){
 header{padding-block:16px}
@@ -60,14 +59,13 @@ section{text-align:center;padding-block:64px}
 .copy,#games img{width:100%}
 small{justify-content:center;font-size:11px}
 h1{font-size:min(17vw,94px);margin:18px 0}
-p{font-size:15px;margin:20px 0 24px}
+p{font-size:15px;margin:20px auto 24px}
 #about .pill{padding:14px 24px;font-size:15px}
 .stage{width:min(100%,440px);margin-top:22px}
 #games img{margin-top:36px}
 .cards{flex-direction:column;gap:16px}
 .cards button{margin:0;padding:20px}
 .cards span{max-width:210px}
-#products .sprite{width:52%}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .bonu{background-size:487.8% 325.2%;background-position:25.8% 49.3%;clip-path:polygon(5% 0,100% 0,100% 100%,12% 100%,5% 72%)}
